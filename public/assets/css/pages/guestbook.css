@@ -1,0 +1,7 @@
+.gb-list { display: grid; gap: 10px; }
+.gb-item { padding: 14px 16px; border: 1px solid var(--line-soft); border-radius: 12px; background: #fff; }
+.gb-item header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.gb-item .who { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+.gb-item .when { font-size: 11px; color: var(--text-sub); }
+.gb-item p { font-size: 13.5px; word-break: break-word; white-space: pre-line; }
+.gb-item .row { display: flex; align-items: center; gap: 10px; }

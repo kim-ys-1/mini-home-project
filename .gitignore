@@ -1,0 +1,8 @@
+config/.env
+.env
+logs/*.log
+uploads/*
+!uploads/.htaccess
+backup*.sql
+*.sql.gz
+*Zone.Identifier

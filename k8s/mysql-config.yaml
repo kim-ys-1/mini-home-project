@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mini-home-config
+  namespace: mini-home
+data:
+  MYSQL_DATABASE: "mini_home"
+  MYSQL_USER: "minihome"
+  DB_HOST: "db"
+  DB_NAME: "mini_home"
+  DB_USER: "minihome"
+  APP_URL: ""
+  APP_DEBUG: "0"

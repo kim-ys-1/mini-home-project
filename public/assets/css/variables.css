@@ -1,0 +1,33 @@
+/* 디자인 토큰: 색상·간격·그림자는 이 파일에서만 정의합니다 */
+:root {
+  --bg: #EAF4FF;
+  --container: #DCEBFF;
+  --card: #FFFFFF;
+  --primary: #6857E8;
+  --primary-hover: #5847D6;
+  --primary-focus: #8174EF;
+  --blue: #AFC9FF;
+  --lavender: #E7E3FF;
+  --text: #263653;
+  --text-sub: #6B7A99;
+
+  --line: #DDE4F3;
+  --line-soft: #E9EDF6;
+  --th-bg: #F1F4FC;
+  --row-hover: #F6F8FF;
+
+  --ok-bg: #E3F6EA;   --ok-text: #1F7A45;
+  --admin-bg: #DCEBFF; --admin-text: #1F4FA8;
+  --err-bg: #FDE8EC;  --err-text: #B4233F;
+
+  --radius-panel: 16px;
+  --radius-card: 14px;
+  --radius-btn: 11px;
+  --radius-input: 10px;
+
+  --shadow-panel: 0 4px 14px rgba(90, 120, 180, 0.10);
+  --shadow-card: 0 5px 15px rgba(80, 100, 160, 0.08);
+
+  --gap: 16px;
+  --font: 'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system, 'Malgun Gothic', sans-serif;
+}

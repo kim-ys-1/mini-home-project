@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mini-home-web
+  namespace: mini-home
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mini-home-web
+  template:
+    metadata:
+      labels:
+        app: mini-home-web
+    spec:
+      containers:
+        - name: web
+          image: docker.io/library/mini-home-web:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+          env:
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: mini-home-config
+                  key: DB_HOST
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: mini-home-config
+                  key: DB_NAME
+            - name: DB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: mini-home-config
+                  key: DB_USER
+            - name: DB_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: mini-home-secret
+                  key: MYSQL_PASSWORD
+            - name: APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: mini-home-config
+                  key: APP_URL
+            - name: APP_DEBUG
+              valueFrom:
+                configMapKeyRef:
+                  name: mini-home-config
+                  key: APP_DEBUG
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mini-home-web
+  namespace: mini-home
+spec:
+  type: NodePort
+  selector:
+    app: mini-home-web
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30083

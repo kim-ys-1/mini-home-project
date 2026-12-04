@@ -1,0 +1,56 @@
+name: mini-home
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?.env 파일에 DB_ROOT_PASSWORD 를 설정하세요}
+      MYSQL_DATABASE: mini_home
+      MYSQL_USER: minihome
+      MYSQL_PASSWORD: ${DB_PASSWORD:?.env 파일에 DB_PASSWORD 를 설정하세요}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+09:00
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - backend
+    # DB는 외부에 포트를 열지 않고, web 컨테이너에서만 접근합니다.
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: mini_home
+      DB_USER: minihome
+      DB_PASS: ${DB_PASSWORD}
+      APP_URL: ""
+      APP_DEBUG: "0"
+    volumes:
+      - app_logs:/var/www/html/logs
+      - app_uploads:/var/www/html/uploads
+    networks:
+      - backend
+
+volumes:
+  db_data:
+  app_logs:
+  app_uploads:
+
+networks:
+  backend:

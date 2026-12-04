@@ -1,0 +1,10 @@
+.search-form { display: flex; gap: 8px; flex: 1; max-width: 420px; }
+.search-form .input-wrap { flex: 1; }
+
+.post-head { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+.post-head h1 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-sub); }
+.post-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.post-body { min-height: 140px; font-size: 14px; line-height: 1.8; word-break: break-word; }
+.actions.between { justify-content: space-between; }
+.actions .group { display: flex; gap: 8px; flex-wrap: wrap; }

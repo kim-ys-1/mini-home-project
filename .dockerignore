@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+config/.env
+logs/*.log
+uploads/*
+!uploads/.htaccess
+docker/initdb
+docker-compose.yml
+docker.env.example
+*.zip
